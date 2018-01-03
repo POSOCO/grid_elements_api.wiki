@@ -24,7 +24,23 @@ MATCH (a:Country), (b:Tournament)
    MERGE (a)-[r:WINNERS_OF]->(b) 
 RETURN a, b
 ```
+## Querying nodes/relationships using the *MATCH* clause
+### Match by a label using MATCH clause
+```cql
+MATCH (node:label) 
+RETURN node 
 
+MATCH (n:player) 
+RETURN n
+```
+### Match by relationship using MATCH clause
+```cql
+MATCH (node:label)<-[: Relationship]-(n) 
+RETURN n 
+
+MATCH (Ind:Country {name: "India", result: "Winners"})<-[: TOP_SCORER_OF]-(n) 
+RETURN n.name 
+```
 ## Set/Remove multiple properties/labels using *SET* clause
 ### Setting multiple properties using SET clause
 ```cql
