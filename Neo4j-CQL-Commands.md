@@ -41,6 +41,24 @@ RETURN n
 MATCH (Ind:Country {name: "India", result: "Winners"})<-[: TOP_SCORER_OF]-(n) 
 RETURN n.name 
 ```
+### Optional Match clause
+https://neo4j.com/docs/developer-manual/current/cypher/clauses/optional-match/
+
+If the relationship is there, it is returned. If it’s not, null is returned in its place. It is similar to SQL outer join
+```cql
+MATCH (a:Movie { title: 'Wall Street' })
+OPTIONAL MATCH (a)-->(x)
+RETURN x, x.name
+```
+The above cql will return null,null since there is no node outgoing from Wall Street 
+### Optional typed and named relationship
+```cql
+MATCH (a:Movie { title: 'Wall Street' })
+OPTIONAL MATCH (a)-[r:ACTS_IN]->()
+RETURN a.title, r
+```
+The above cql will return a,null since there is no node outgoing from Wall Street with a relationship of name ACTS_IN
+
 ## Set/Remove multiple properties/labels using *SET* clause
 ### Setting multiple properties using SET clause
 ```cql
