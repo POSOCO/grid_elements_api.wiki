@@ -59,6 +59,19 @@ RETURN a.title, r
 ```
 The above cql will return a,null since there is no node outgoing from Wall Street with a relationship of name ACTS_IN
 
+## Query data with conditional statements using *WHERE* clause
+###
+```cql
+MATCH (player:Cricketer)  
+WHERE player.country = "India" AND player.runs >=175 
+RETURN player
+```
+We can also describe relationships in the WHERE clause as shown below
+```cql
+MATCH (n) 
+WHERE (n)-[: TOP_SCORER_OF]->( {name: "India", result: "Winners"}) 
+RETURN n 
+```
 ## Set/Remove multiple properties/labels using *SET* clause
 ### Setting multiple properties using SET clause
 ```cql
