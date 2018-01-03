@@ -85,6 +85,16 @@ Match(n{name: "India", result: "Winners"})-[r]-(x)
 RETURN type (r), count(*)
 ```
 
+## Chaining commands using the *WITH* clause
+The WITH syntax is similar to RETURN. It separates query parts explicitly, allowing you to declare which variables to carry over to the next part
+```cql
+MATCH (user)-[:FRIEND]-(friend)
+WITH user, count(friend) AS friends
+ORDER BY friends DESC
+  SKIP 1
+  LIMIT 3
+RETURN user
+```
 ## Set/Remove multiple properties/labels using *SET* clause
 ### Setting multiple properties using SET clause
 ```cql
