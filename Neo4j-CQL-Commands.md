@@ -72,6 +72,8 @@ MATCH (n)
 WHERE (n)-[: TOP_SCORER_OF]->( {name: "India", result: "Winners"}) 
 RETURN n 
 ```
+### Neo4j documentation on WHERE clause with good examples of predicates
+http://neo4j.com/docs/developer-manual/3.3/cypher/clauses/where/
 
 ## Count the data using *COUNT* clause
 ### Count rows using count clause
@@ -171,4 +173,54 @@ FOREACH (n IN nodes(p)| SET n.marked = TRUE)
 MATCH p = (Dhawan)-[*]->(CT2013) 
    WHERE Dhawan.name = "Shikar Dhawan" AND CT2013.name = "Champions Trophy 2013" 
 FOREACH (n IN nodes(p)| SET n.marked = TRUE)
+```
+
+## Convert lists into rows using the *UNWIND* clause
+```cql
+UNWIND [1, 2, 3] AS x
+RETURN x
+```
+```
++---+
+| x |
++---+
+| 1 |
+| 2 |
+| 3 |
++---+
+3 rows
+```
+### A good example of UNWIND clause
+Parameters
+```
+{
+  "events" : [ {
+    "year" : 2014,
+    "id" : 1
+  }, {
+    "year" : 2014,
+    "id" : 2
+  } ]
+}
+```
+```cql
+UNWIND $events AS event
+MERGE (y:Year { year: event.year })
+MERGE (y)<-[:IN]-(e:Event { id: event.id })
+RETURN e.id AS x
+ORDER BY x
+```
+Result
+```
++---+
+| x |
++---+
+| 1 |
+| 2 |
++---+
+2 rows
+Nodes created: 3
+Relationships created: 2
+Properties set: 3
+Labels added: 3
 ```
