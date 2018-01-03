@@ -70,7 +70,7 @@ DETACH DELETE Ishant
 
 ## Remove multiple properties/labels of a node using the *REMOVE* Command
 **Remove option removes labels/properties**
-### Remove property of a node using REMOVE Clause
+### Remove property of a node using REMOVE clause
 ```cql
 MATCH (node:label{properties . . . . . . . }) 
 REMOVE node.property 
@@ -80,7 +80,7 @@ MATCH (Dhoni:player {name: "MahendraSingh Dhoni", YOB: 1981, POB: "Ranchi"})
 REMOVE Dhoni.POB 
 RETURN Dhoni 
 ```
-### Remove multiple labels of a node using REMOVE Clause
+### Remove multiple labels of a node using REMOVE clause
 ```cql
 MATCH (node:label1:label2 {properties . . . . . . . . }) 
 REMOVE node:label1:label2 
@@ -89,4 +89,16 @@ RETURN node
 MATCH (Ishant:player:person {name: "Ishant Sharma", YOB: 1988, POB: "Delhi"}) 
 REMOVE Ishant:player:person 
 RETURN Ishant 
+```
+
+## Itereate through a list using *FOREACH* clause
+### Iterating through a list of paths using FOREACH clause
+```cql
+MATCH p = (start node)-[*]->(end node) 
+WHERE start.node = "node_name" AND end.node = "node_name" 
+FOREACH (n IN nodes(p)| SET n.marked = TRUE)
+
+MATCH p = (Dhawan)-[*]->(CT2013) 
+   WHERE Dhawan.name = "Shikar Dhawan" AND CT2013.name = "Champions Trophy 2013" 
+FOREACH (n IN nodes(p)| SET n.marked = TRUE)
 ```
