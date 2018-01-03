@@ -72,6 +72,19 @@ MATCH (n)
 WHERE (n)-[: TOP_SCORER_OF]->( {name: "India", result: "Winners"}) 
 RETURN n 
 ```
+
+## Count the data using *COUNT* clause
+### Count rows using count clause
+```cql
+Match(n{name: "India", result: "Winners"})--(x)  
+RETURN n, count(*) 
+```
+### Count relationship groups using count clause
+```cql
+Match(n{name: "India", result: "Winners"})-[r]-(x)  
+RETURN type (r), count(*)
+```
+
 ## Set/Remove multiple properties/labels using *SET* clause
 ### Setting multiple properties using SET clause
 ```cql
