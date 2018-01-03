@@ -57,3 +57,36 @@ MATCH (Jadeja:player {name: "Ravindra Jadeja", YOB: 1988, POB: "NavagamGhed"})
 SET Jadeja.POB = NULL 
 RETURN Jadeja
 ```
+
+## Delete Multiple nodes using *DELETE* Command
+**Delete option removes nodes and associated relationships**
+```cql
+MATCH (node:label {properties . . . . . . . . . .  }) 
+DETACH DELETE node
+
+MATCH (Ishant:player {name: "Ishant Sharma", YOB: 1988, POB: "Delhi"}) 
+DETACH DELETE Ishant
+```
+
+## Remove multiple properties/labels of a node using the *REMOVE* Command
+**Remove option removes labels/properties**
+### Remove property of a node using REMOVE Clause
+```cql
+MATCH (node:label{properties . . . . . . . }) 
+REMOVE node.property 
+RETURN node
+
+MATCH (Dhoni:player {name: "MahendraSingh Dhoni", YOB: 1981, POB: "Ranchi"}) 
+REMOVE Dhoni.POB 
+RETURN Dhoni 
+```
+### Remove multiple labels of a node using REMOVE Clause
+```cql
+MATCH (node:label1:label2 {properties . . . . . . . . }) 
+REMOVE node:label1:label2 
+RETURN node
+
+MATCH (Ishant:player:person {name: "Ishant Sharma", YOB: 1988, POB: "Delhi"}) 
+REMOVE Ishant:player:person 
+RETURN Ishant 
+```
