@@ -44,7 +44,7 @@ RETURN n.name
 ### Optional Match clause
 https://neo4j.com/docs/developer-manual/current/cypher/clauses/optional-match/
 
-If the relationship is there, it is returned. If it’s not, null is returned in its place. It is similar to SQL outer join
+Nulls will be used for missing parts. It is similar to SQL outer join
 ```cql
 MATCH (a:Movie { title: 'Wall Street' })
 OPTIONAL MATCH (a)-->(x)
