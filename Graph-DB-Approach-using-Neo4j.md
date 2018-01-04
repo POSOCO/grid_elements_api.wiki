@@ -2,6 +2,8 @@ Neo4j introduction video - https://youtu.be/NO3C-CWykkY
 
 Neo4j Ref card - https://neo4j.com/docs/cypher-refcard/current/
 
+Cypher Commands CheatSheet - https://gist.github.com/DaniSancas/1d5265fc159a95ff457b940fc5046887
+
 Learn Neo4j Graph DB - https://www.tutorialspoint.com/neo4j/neo4j_data_model.htm
 
 Neo4j Official training page - https://neo4j.com/online_training/graphdatabases/?aliId=TmFnYXN1ZGhpciBQdWxsYS9uYWdhc3VkaGlyQHBvc29jby5pbg%3D%3D
