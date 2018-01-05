@@ -12,7 +12,3 @@ Motivation to use graph database
 1. Save ourselves from writing joins since huge db queries are tough to remember and maintain.
 2. Query language that is easy to use.
 3. Performance benifits
-
-Implementation Schema
-
-![Grid Elements Graph Schema](https://drive.google.com/file/d/1zEDSz9No8txSPbOaZ83I1xqK9xnDSdIm/view?usp=sharing)
