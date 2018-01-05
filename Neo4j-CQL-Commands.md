@@ -234,6 +234,7 @@ return ss1_name,owner1_names,ss2_name,owner2_names,l.id,l_owner_names order by s
 ```
 
 ## Using *UNWIND* and *WITH* command to iterate through array variable inside a query
+https://stackoverflow.com/questions/43211024/cypher-query-to-iterate-through-all-nodes-of-a-specific-type-and-group-related-n/43216384
 ```cql
 WITH SPLIT(line.`Line Owner`, '/') AS line_owners_names, lineEl
 UNWIND range(0,size(line_owners_names)-1) AS i
